@@ -5,6 +5,14 @@
 > Allow ~30–40 minutes. A `.pkt` binary can't be generated outside the Packet Tracer
 > app, so you build the canvas once from this guide and paste the configs.
 
+## 0. Topology to replicate
+
+![Packet Tracer topology — devices, ports and cabling](../diagrams/packet-tracer-topology.png)
+
+Lay the devices out like this, then cable them using the exact ports in section 2.
+Cable colors above: grey = copper straight, amber = copper crossover,
+violet = EtherChannel (Po1), red dashed = serial WAN.
+
 ## 1. Drop these devices onto the canvas
 
 | Label | Packet Tracer device | Notes |
