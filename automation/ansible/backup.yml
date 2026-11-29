@@ -1,0 +1,23 @@
+---
+# Snapshot running-config of every device into ./backups/<host>.cfg
+- name: Backup running-configs
+  hosts: ios
+  gather_facts: false
+  tasks:
+    - name: Pull running-config
+      cisco.ios.ios_command:
+        commands: show running-config
+      register: rc
+
+    - name: Ensure backup dir
+      ansible.builtin.file:
+        path: backups
+        state: directory
+      delegate_to: localhost
+      run_once: true
+
+    - name: Write backup
+      ansible.builtin.copy:
+        content: "{{ rc.stdout[0] }}"
+        dest: "backups/{{ inventory_hostname }}.cfg"
+      delegate_to: localhost

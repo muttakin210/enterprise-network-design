@@ -1,0 +1,40 @@
+---
+# Apply the common security/ops baseline to every IOS device.
+# Run:  ansible-playbook site.yml --check   (dry-run / diff)
+#       ansible-playbook site.yml
+- name: Enterprise baseline (NTP, syslog, hardening, login banner)
+  hosts: ios
+  gather_facts: false
+  vars:
+    ntp_server: 10.1.30.10
+    syslog_server: 10.1.30.10
+    domain: entnet.local
+  tasks:
+    - name: Global hardening + services
+      cisco.ios.ios_config:
+        lines:
+          - service password-encryption
+          - ip domain-name {{ domain }}
+          - no ip domain-lookup
+          - login block-for 60 attempts 5 within 30
+          - ntp server {{ ntp_server }}
+          - logging host {{ syslog_server }}
+          - logging trap informational
+        save_when: changed
+
+    - name: Secure VTY (SSH only)
+      cisco.ios.ios_config:
+        parents: line vty 0 4
+        lines:
+          - transport input ssh
+          - exec-timeout 10 0
+        save_when: changed
+
+    - name: Confirm reachability / collect version
+      cisco.ios.ios_command:
+        commands: show version | include IOS Software
+      register: ver
+
+    - name: Show summary
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }}: {{ ver.stdout[0] }}"

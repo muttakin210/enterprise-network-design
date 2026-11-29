@@ -1,0 +1,19 @@
+# Packet Tracer autosave / large binary (commit manually if you want it tracked)
+*.pkt.bak
+*.pka.bak
+
+# Automation runtime
+automation/**/backups/
+*.log
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

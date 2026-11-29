@@ -1,0 +1,25 @@
+# Intent / expected-state used by validate.py (NAPALM compliance check).
+# Keyed by device name. Extend as the network grows.
+HQ1:
+  bgp_neighbors_up:
+    - 203.0.113.1      # eBGP ISP1
+    - 10.255.255.2     # iBGP HQ2
+    - 10.255.255.3     # iBGP DST
+  interfaces_up:
+    - GigabitEthernet0/0
+    - GigabitEthernet0/1
+    - GigabitEthernet0/2
+HQ2:
+  bgp_neighbors_up:
+    - 198.51.100.1
+    - 10.255.255.1
+    - 10.255.255.3
+  interfaces_up:
+    - GigabitEthernet0/0
+    - Serial0/0/0
+    - Tunnel0
+BR:
+  interfaces_up:
+    - Serial0/0/0
+    - Tunnel0
+    - GigabitEthernet0/0

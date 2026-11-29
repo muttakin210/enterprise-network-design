@@ -1,0 +1,33 @@
+# Single source of truth for the enterprise network.
+# Management reachability is via VLAN 99 (10.1.99.0/24) / device loopbacks.
+# Credentials are read from env vars NET_USER / NET_PASS / NET_SECRET — never store here.
+---
+defaults:
+  device_type: cisco_ios
+  # username/password/secret injected at runtime from environment
+
+devices:
+  - name: HQ1
+    host: 10.255.255.1
+    role: edge-core
+  - name: HQ2
+    host: 10.255.255.2
+    role: edge-core-abr
+  - name: DST
+    host: 10.255.255.3
+    role: dmz-edge-abr
+  - name: BR
+    host: 10.255.255.4
+    role: branch
+  - name: SW1
+    host: 10.1.99.2
+    role: distribution-l3
+  - name: SW2
+    host: 10.1.99.3
+    role: distribution-l3
+  - name: SW3
+    host: 10.1.99.13
+    role: access
+  - name: SWA
+    host: 10.1.99.15
+    role: access
